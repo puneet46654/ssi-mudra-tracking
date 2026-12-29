@@ -1,0 +1,238 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+/* Colours, sizes and shadows. Surfaces are glass over the soft SSI backdrop, like the ssi-events admin,
+   so the light greys are see-through: they work on a card, in a dialog and on the backdrop. */
+@theme {
+  --color-*: initial;
+  --color-white: #ffffff;
+  --color-ink: #0f1729;
+  --color-ink2: #3a4456;
+  --color-grey: #566072;
+  --color-mist: #e9eef7;
+  --color-mist2: rgb(33 53 119 / 0.08);
+  --color-subtle: rgb(40 63 143 / 0.035);
+  --color-line: rgb(24 38 92 / 0.1);
+  --color-primary: #283f8f;
+  --color-primary-dark: #213577;
+  --color-tint: rgb(40 63 143 / 0.085);
+
+  /* States of an instrument, in marks and charts. Checked together for colour blindness; do not use brand colours here. */
+  --color-work: #3451b2;
+  --color-wait: #d9921e;
+  --color-held: #c0352b;
+  --color-done: #1f9d7a;
+  --color-belt: #d5ddec;
+
+  --color-success: #17694f;
+  --color-success-bg: #e6f4ee;
+  --color-warning: #8a5300;
+  --color-warning-bg: #fcf1dc;
+  --color-danger: #c0352b;
+  --color-danger-ink: #a12e25;
+  --color-danger-bg: #fcedeb;
+
+  --text-xs: 12px;
+  --text-xs--line-height: 16px;
+  --text-sm: 13.5px;
+  --text-sm--line-height: 18px;
+  --text-base: 15px;
+  --text-base--line-height: 22px;
+  --text-lg: 18px;
+  --text-lg--line-height: 25px;
+  --text-xl: 21px;
+  --text-xl--line-height: 28px;
+  --text-2xl: 27px;
+  --text-2xl--line-height: 33px;
+  --text-3xl: 34px;
+  --text-3xl--line-height: 40px;
+
+  --radius-card: 20px;
+  --radius-field: 12px;
+  --shadow-card: 0 1px 2px rgb(15 23 41 / 0.06), 0 2px 6px rgb(15 23 41 / 0.05);
+  --shadow-lift: 0 1px 2px rgb(15 23 41 / 0.05), 0 12px 24px -10px rgb(24 38 92 / 0.28);
+  --shadow-accent: 0 1px 2px rgb(24 38 92 / 0.25), 0 10px 20px -10px rgb(40 63 143 / 0.75), inset 0 1px 0 rgb(255 255 255 / 0.18);
+  --shadow-dialog: 0 1px 3px rgb(15 23 41 / 0.06), 0 28px 64px rgb(15 23 41 / 0.34);
+  --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@theme inline {
+  --font-sans: var(--font-figtree), system-ui, "Segoe UI", sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+}
+
+/* A pane of glass: bright edge, hairline and a soft shadow. Without blur, so that long pages scroll lightly. */
+@utility glass {
+  background-color: rgb(255 255 255 / 0.76);
+  border: 1px solid rgb(255 255 255 / 0.9);
+  box-shadow:
+    0 0 0 0.5px rgb(15 23 41 / 0.08),
+    0 1px 2px rgb(15 23 41 / 0.04),
+    0 18px 36px -22px rgb(24 38 92 / 0.34);
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+    background: var(--color-mist);
+  }
+  /* The SSI colours, very soft, on a layer that never repaints while scrolling. */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      radial-gradient(58% 48% at 0% 0%, rgb(40 63 143 / 0.17), transparent 72%),
+      radial-gradient(52% 46% at 100% 4%, rgb(35 135 154 / 0.17), transparent 72%),
+      radial-gradient(62% 52% at 96% 100%, rgb(52 189 152 / 0.19), transparent 72%),
+      radial-gradient(52% 48% at 0% 100%, rgb(112 128 230 / 0.17), transparent 72%);
+  }
+  body {
+    min-height: 100dvh;
+    color: var(--color-ink);
+    font-size: var(--text-base);
+    line-height: var(--text-base--line-height);
+  }
+  button:not(:disabled),
+  [role="button"],
+  select,
+  summary {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+}
+
+/* Side space of the office pages; wide screens keep the content near the middle. */
+.office {
+  --gutter: 16px;
+  padding-inline: var(--gutter);
+}
+@media (min-width: 640px) {
+  .office { --gutter: 24px; }
+}
+@media (min-width: 1024px) {
+  .office { --gutter: max(28px, calc((100vw - 248px - 1400px) / 2)); }
+}
+/* The bar with Back and the title reaches both edges. It turns to frosted glass when the page scrolls under it. */
+.page-bar {
+  margin-inline: calc(var(--gutter) * -1);
+  padding-inline: var(--gutter);
+}
+@media (min-width: 1024px) {
+  .page-bar::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: rgb(238 243 250 / 0.82);
+    backdrop-filter: blur(18px) saturate(160%);
+    box-shadow: 0 1px 0 rgb(24 38 92 / 0.1);
+  }
+  @supports (animation-timeline: scroll()) {
+    /* Clear on a page too short to scroll: there the animation never runs. */
+    .page-bar::before {
+      opacity: 0;
+      animation: frost linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 32px;
+    }
+  }
+}
+@keyframes frost {
+  to { opacity: 1; }
+}
+
+/* Tables on a phone: one block for each row, the first cell on top, no sideways scrolling. */
+@media (max-width: 639px) {
+  .rows,
+  .rows tbody { display: block; }
+  .rows thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .rows tbody > tr { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 8px 16px; padding: 12px 40px 12px 16px; border-bottom: 1px solid var(--color-line); }
+  .rows tbody > tr:last-child { border-bottom: 0; }
+  .rows tbody > tr > td { display: block; min-width: 0; width: auto; padding: 0; border: 0; white-space: normal; }
+  .rows tbody > tr > td:first-child { grid-column: 1 / -1; }
+  .rows tbody > tr > td:empty { display: none; }
+  .rows td::before { display: block; font-size: 12px; line-height: 16px; font-weight: 400; color: var(--color-grey); }
+  .rows td:nth-child(2)::before { content: var(--c2); }
+  .rows td:nth-child(3)::before { content: var(--c3); }
+  .rows td:nth-child(4)::before { content: var(--c4); }
+  .rows td:nth-child(5)::before { content: var(--c5); }
+  .rows td:nth-child(6)::before { content: var(--c6); }
+  .rows td:nth-child(7)::before { content: var(--c7); }
+  .rows td:nth-child(8)::before { content: var(--c8); }
+  .rows tbody > tr > td.open { position: absolute; right: 12px; top: 50%; translate: 0 -50%; }
+  .rows td.open::before,
+  .rows td.state::before { content: none; }
+  /* The status stands at the right of the name; a wide cell takes the whole width. */
+  .rows tbody > tr > td.state { position: absolute; right: 40px; top: 11px; }
+  .rows tbody > tr:has(> td.state) > td:first-child { padding-right: 104px; }
+  .rows tbody > tr > td.wide { grid-column: 1 / -1; }
+
+  /* Filters above a table: two in a row, the search and the tabs across. */
+  .filters { display: grid; grid-template-columns: 1fr 1fr; }
+  .filters > * { width: 100%; }
+  .filters > p,
+  .filters > [role="radiogroup"],
+  .filters > :has(input[type="search"]) { grid-column: 1 / -1; }
+  .filters [role="radio"],
+  .page-bar [role="radio"] { flex: 1; justify-content: center; padding-inline: 10px; }
+  .page-bar [role="radiogroup"] { flex: 1; }
+}
+
+/* Content of a page comes in softly; the bar with Back stays still. */
+.office > :not(header) {
+  animation: arrive 0.22s var(--ease-smooth);
+}
+@keyframes arrive {
+  from { opacity: 0; }
+}
+
+/* The marks of the drawing on the log in page. */
+.roll {
+  animation: roll 2.4s cubic-bezier(0.45, 0, 0.15, 1) both;
+}
+@keyframes roll {
+  from { offset-distance: 0%; }
+}
+
+dialog.sheet {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.2s var(--ease-smooth),
+    transform 0.25s var(--ease-smooth);
+}
+dialog.sheet::backdrop {
+  background: rgb(18 27 58 / 0.42);
+  backdrop-filter: blur(5px);
+}
+/* Beside a side panel the page stays readable. */
+dialog.sheet.side::backdrop {
+  background: rgb(18 27 58 / 0.3);
+  backdrop-filter: none;
+}
+@starting-style {
+  dialog.sheet[open] {
+    opacity: 0;
+    transform: translateY(12px) scale(0.985);
+  }
+}
+@starting-style {
+  dialog.sheet.side[open] {
+    transform: translateX(40px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .office > :not(header),
+  .roll {
+    animation: none;
+  }
+  dialog.sheet {
+    transition: none;
+  }
+}

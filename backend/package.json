@@ -1,0 +1,31 @@
+{
+  "name": "ssi-mudra-api",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Backend API for SSI Mudra Tracking (AWS Lambda + DynamoDB; the same code runs in the browser for local use)",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "tsx --test test/*.test.ts",
+    "build": "esbuild src/handler.ts --bundle --platform=node --target=node24 --format=esm --outfile=dist/index.mjs --external:@aws-sdk/* --sourcemap=inline",
+    "smoke": "node --input-type=module -e \"process.env.SESSION_SECRET='x'.repeat(32); const m = await import('./dist/index.mjs'); if (typeof m.handler !== 'function') throw new Error('handler missing'); console.log('bundle loads')\"",
+    "dev": "tsx scripts/dev-server.ts"
+  },
+  "dependencies": {
+    "@aws-sdk/client-dynamodb": "^3.1198.0",
+    "@aws-sdk/lib-dynamodb": "^3.1198.0",
+    "@noble/hashes": "^2.5.1"
+  },
+  "devDependencies": {
+    "@types/aws-lambda": "^8.10.166",
+    "@types/node": "^24.19.5",
+    "dynalite": "^4.0.0",
+    "esbuild": "^0.28.2",
+    "fake-indexeddb": "^6.2.9",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2"
+  }
+}

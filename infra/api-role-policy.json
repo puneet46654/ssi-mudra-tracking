@@ -1,0 +1,3 @@
+{"Version":"2012-10-17","Statement":[
+{"Sid":"Table","Effect":"Allow","Action":["dynamodb:GetItem","dynamodb:PutItem","dynamodb:UpdateItem","dynamodb:DeleteItem","dynamodb:Query","dynamodb:ConditionCheckItem","dynamodb:DescribeTable"],
+ "Resource":["arn:aws:dynamodb:__REGION__:__ACCOUNT__:table/__TABLE__","arn:aws:dynamodb:__REGION__:__ACCOUNT__:table/__TABLE__/index/*"]}]}
