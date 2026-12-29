@@ -14,7 +14,7 @@ const PILE = 18;
 const pile = (items: Item[]) => [...items].sort((a, b) => LOOK_ORDER.indexOf(lookOf(a)) - LOOK_ORDER.indexOf(lookOf(b)) || (a.since > b.since ? 1 : -1));
 
 /**
- * The production line: 16 stations on one track, with a mark for every instrument piled up where it is.
+ * The production line: 16 stations, with a mark for every instrument piled up where it is.
  * A high pile is a bottleneck. When an instrument moves on, its mark glides to the next station.
  */
 export function LineBoard({ steps, instruments, now, onOpen }: { steps: StepCount[]; instruments: Item[]; now: number; onOpen: (step: number) => void }) {
@@ -51,7 +51,7 @@ export function LineBoard({ steps, instruments, now, onOpen }: { steps: StepCoun
           const words = [s.progress && `${s.progress} working`, s.waiting && `${s.waiting} waiting`, s.held && `${s.held} held`].filter(Boolean).join(", ") || "empty";
           return (
             <li key={s.no} className={cn("group relative grid items-center gap-x-3.5 px-4 transition [grid-template:'no_name_marks_count'_minmax(54px,auto)_/_auto_1fr_auto_auto] sm:gap-x-2 sm:rounded-2xl sm:border sm:px-3 sm:pt-3 min-[72rem]:max-[88rem]:px-2.5 sm:[grid-template:'no_count'_auto_'name_name'_auto_'marks_marks'_1fr_/_1fr_auto]",
-              here.length ? "sm:border-line sm:bg-white sm:shadow-card" : "sm:border-transparent", s.held ? "sm:border-held/35 sm:bg-[#fef8f7]" : late && "sm:border-wait/50 sm:bg-[#fffaf0]", "sm:hover:border-primary/45 sm:hover:bg-white sm:hover:shadow-lift")}>
+              here.length ? "sm:border-line sm:bg-white sm:shadow-card" : "sm:border-line sm:bg-white/45", s.held ? "sm:border-held/35 sm:bg-[#fef8f7]" : late && "sm:border-wait/50 sm:bg-[#fffaf0]", "sm:hover:border-primary/45 sm:hover:bg-white sm:hover:shadow-lift")}>
               <button type="button" aria-label={`Step ${s.no}, ${s.name}: ${words}`} onClick={() => onOpen(s.no)} className="absolute inset-0 rounded-2xl -outline-offset-2" />
               <span aria-hidden className="pointer-events-none relative grid place-items-center [grid-area:no] max-sm:self-stretch sm:justify-self-start">
                 {/* On a phone the track runs down, through the numbers. */}
@@ -62,14 +62,12 @@ export function LineBoard({ steps, instruments, now, onOpen }: { steps: StepCoun
               <span aria-hidden className="pointer-events-none min-w-0 [grid-area:name] sm:mt-2">
                 <span className={cn("block text-sm leading-[17px] font-medium min-[72rem]:max-[88rem]:text-[13px]", !here.length && "text-ink2")}>{s.name}</span><span className="mt-0.5 block text-xs text-grey">{s.department}</span>
               </span>
-              {/* The marks stand on the belt that runs through all stations. */}
-              <span aria-hidden className="pointer-events-none flex flex-wrap-reverse content-start [grid-area:marks] max-sm:max-w-28 max-sm:justify-end sm:-mx-0.5 sm:min-h-14 sm:self-end sm:content-start sm:pb-[17px]">
+              <span aria-hidden className="pointer-events-none flex flex-wrap-reverse content-start [grid-area:marks] max-sm:max-w-28 max-sm:justify-end sm:-mx-0.5 sm:min-h-13 sm:self-end sm:content-start sm:pb-2.5">
                 {here.slice(0, PILE).map((i) => (
                   <span key={i.code} data-code={i.code} {...tip.over(`${i.code}${i.step}`)} onClick={() => router.push(`/trace?code=${i.code}`)} className="pointer-events-auto relative z-1 cursor-pointer p-0.5 transition-[scale] hover:scale-135 pointer-coarse:pointer-events-none"><Mark look={lookOf(i)} className="sm:size-3.5" /></span>
                 ))}
                 {here.length > PILE && <span className="px-1 text-xs leading-4.5 font-medium text-grey">+{here.length - PILE}</span>}
               </span>
-              <i aria-hidden className={cn("pointer-events-none absolute bottom-3 h-1 bg-belt max-sm:hidden", s.no === 1 ? "left-3 rounded-l-full" : "-left-[13px]", s.no === 16 ? "right-3 rounded-r-full" : "-right-[13px]")} />
             </li>
           );
         })}
