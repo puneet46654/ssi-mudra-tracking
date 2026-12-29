@@ -9,7 +9,7 @@ You need: the AWS CLI signed in as an administrator of the account, Node 24, Pyt
 2. `bash infra/setup-aws.sh`: creates the table, functions, bucket, certificate, CloudFront and DNS. Safe to run again.
 3. `bash infra/package.sh 1.0.0`: tests and builds everything into `dist/`. Uploads nothing.
 4. `bash infra/deploy.sh 1.0.0`: publishes `dist/` and checks `/api/health`.
-5. The lists and the first administrator: `cd backend && npx tsx scripts/setup-table.ts --username <id> --name "<full name>"`.
+5. The lists and the first administrator: `cd backend && node scripts/setup-table.js --username <id> --name "<full name>"`.
    The password is shown once. The same command with `--reset` makes a new one.
 
 Before the first real use, try one instrument through all 16 steps on the new address: the all-or-nothing writes have been

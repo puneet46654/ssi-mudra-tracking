@@ -2,7 +2,7 @@
 
 JSON over `/api`. Answers are `{ "success": true, ... }` or `{ "success": false, "message": "..." }`; the message can be
 shown to people. The login is an HttpOnly cookie (`ssi_mudra_session`, 12 hours). Five wrong passwords lock the login for 15 minutes.
-The exact fields: `frontend/src/lib/types.ts`. All routes: `backend/src/app.ts`.
+The exact fields: `backend/src/routes/`, and `views.js` in it for instruments, tickets and defects. All routes: `backend/src/app.js`.
 
 **Who:** A administrator, M manager (reads only), E step employee (own steps only).
 

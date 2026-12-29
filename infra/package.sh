@@ -10,7 +10,7 @@ RELEASE="${1:?usage: package.sh <release-id>}"
 PYTHON=$(python3 -c 'print(1)' >/dev/null 2>&1 && echo python3 || echo python)
 rm -rf dist && mkdir dist
 
-(cd backend && npm run typecheck && npm test && npm run build -- "--define:process.env.RELEASE=\"$RELEASE\"" && npm run smoke)
+(cd backend && npm test && npm run build -- "--define:process.env.RELEASE=\"$RELEASE\"" && npm run smoke)
 mkdir dist/api && cp backend/dist/index.mjs dist/api/
 "$PYTHON" infra/zip.py dist/api.zip dist/api
 

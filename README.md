@@ -92,7 +92,7 @@ There are three roles. The role decides which page opens after log in and what t
 | `rohan.desai` | Step employee | Quality | 4, 11 |
 
 These people are made up. They all use the same sample password: `SAMPLE_PASSWORD` in
-[`backend/src/sample/sample-data.ts`](backend/src/sample/sample-data.ts). Never use it for a real login.
+[`backend/src/sample/sample-data.js`](backend/src/sample/sample-data.js). Never use it for a real login.
 
 ## The 16 steps
 
@@ -170,8 +170,8 @@ To use a real API with one table in memory: `npm run dev` in `backend/` and `npm
 
 | Folder | What |
 | --- | --- |
-| [`frontend/`](frontend) | The pages: Next.js 16, React 19, Tailwind CSS 4 |
-| [`backend/`](backend) | The API in TypeScript: routes, rules in `src/lib`, storage in `src/db` |
+| [`frontend/`](frontend) | The pages in JavaScript: Next.js 16, React 19, Tailwind CSS 4 |
+| [`backend/`](backend) | The API in JavaScript (Node.js): routes, rules in `src/lib`, storage in `src/db` |
 | [`infra/`](infra) | AWS scripts, not run yet |
 | [`docs/`](docs) | User guide (Word), [data model](docs/data-model.md), [API](docs/api-contract.md) |
 
@@ -180,8 +180,8 @@ only against an emulator).
 
 ### Checks
 
-- `backend/`: `npm run typecheck`, `npm test`
-- `frontend/`: `npm run typecheck`, `npm run lint`, `npm run build`
+- `backend/`: `npm test`
+- `frontend/`: `npm run lint`, `npm run build`
 - Everything at once, as for a release: `bash infra/package.sh <name>`
 
 ### New version on Vercel
@@ -194,10 +194,10 @@ only against an emulator).
 | What | Where |
 | --- | --- |
 | "Waiting too long" limit (first 90 minutes), work hours, breaks (first 10:00 to 10:15, 12:30 to 13:20, 15:00 to 15:15), who adds codes, next order number | Settings page |
-| Steps and departments | `backend/src/lib/steps.ts` |
-| Code format | `backend/src/lib/code.ts` |
-| Up to 500 instruments per order | `backend/src/lib/orders.ts` |
-| First lists of types, instruments and defects | `backend/src/lib/starter-lists.ts` |
+| Steps and departments | `backend/src/lib/steps.js` |
+| Code format | `backend/src/lib/code.js` |
+| Up to 500 instruments per order | `backend/src/lib/orders.js` |
+| First lists of types, instruments and defects | `backend/src/lib/starter-lists.js` |
 
 ## Before real use in the factory
 

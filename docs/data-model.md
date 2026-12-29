@@ -9,7 +9,7 @@ One table, on demand. Only the backend uses it. For local use the same rows are 
 | TTL | `ttl` (epoch seconds) |
 | Protection | deletion protection, 35 days of point-in-time recovery |
 
-Key builders: `backend/src/db/keys.ts`. Keep this file in step with it.
+Key builders: `backend/src/db/keys.js`. Keep this file in step with it.
 
 | Item | PK | SK | GSI1PK / GSI1SK | GSI2PK / GSI2SK |
 | --- | --- | --- | --- | --- |
