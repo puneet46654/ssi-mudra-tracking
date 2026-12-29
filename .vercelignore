@@ -1,0 +1,11 @@
+# Only the pages and the backend code they use go to Vercel.
+node_modules
+.next
+dist
+docs
+infra
+backend/test
+backend/scripts
+.env*
+*.tsbuildinfo
+~$*
